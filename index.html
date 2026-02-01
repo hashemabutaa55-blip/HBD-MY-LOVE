@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إلى رغد ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Cairo', sans-serif;
+        background: radial-gradient(circle at top, #1b1b1b, #000);
+        color: #f5f5f5;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        padding: 40px 20px;
+        text-align: center;
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        color: #ff6b81;
+        margin-bottom: 25px;
+    }
+
+    p {
+        line-height: 2;
+        font-size: 18px;
+        margin-bottom: 18px;
+    }
+
+    .date {
+        color: #ffb6c1;
+        font-weight: bold;
+        margin: 25px 0;
+        font-size: 20px;
+    }
+
+    .countdown {
+        margin-top: 35px;
+        font-size: 22px;
+        color: #ffd1dc;
+    }
+
+    .music {
+        margin-top: 30px;
+        font-size: 16px;
+        opacity: 0.8;
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #ff6b81;
+        font-size: 18px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0) scale(1);
+            opacity: 0.7;
+        }
+        to {
+            transform: translateY(-110vh) scale(1.6);
+            opacity: 0;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>إلى رغد روح قلبي ❤️</h1>
+
+    <p>
+        من يوم ما عرفتك وأنا مقتنع إن بعض الأشخاص ما بيجوا صدفة<br>
+        بيجوا كرسالة<br>
+        وأنتِ كنتِ أجمل رسالة وصلتني بحياتي ❤️
+    </p>
+
+    <p>
+        يمكن المسافة بينا طويلة<br>
+        بس الغريب إنك أقرب إنسان لقلبي<br>
+        أحكي معك؟ بحس الدنيا أخف<br>
+        أفكر فيك؟ كل شي بيصير أدفى وأحلى
+    </p>
+
+    <div class="date">25 / 2 / 2007</div>
+
+    <p>
+        هذا اليوم ما كان يوم عادي<br>
+        هذا اليوم انخلق فيه شي جميل<br>
+        ما كان يعرف إنه بيوم من الأيام<br>
+        رح يصير وطن لقلب واحد بعيد عنه وهو أنا طبعًا يعني 😝
+    </p>
+
+    <p>
+        رغد،<br>
+        انتِ مو بس حبيبتي<br>
+        انتِ الأمان اللي بستناه<br>
+        والضحكة اللي بتطلع من قلبي قبل لساني<br>
+        والحلم اللي ما بدي أصحى منه
+    </p>
+
+    <p>
+        يمكن ما قدرت أكون جنبك بعيد ميلادك<br>
+        بس حبي إلك موجود بكل ثانية<br>
+        وبكل نبضة<br>
+        وبكل دعوة سرية بقلبي بدون ما تعرفي<br>
+        إني أشوفك أسعد إنسانة بالعالم
+    </p>
+
+    <p>
+        كل سنة وانتِ الحب<br>
+        وكل سنة وأنا أختارك<br>
+        بدون تردد<br>
+        وبدون نهاية<br>
+        وكل سنة وانتي حبيبتي وروحي<br>
+        الله يوفقك يا رب وما يحرمني منك يا روحي ❤️
+    </p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div class="music">
+        🎵 أغنية: <strong>عمرو دياب – انتي اختيار</strong><br>
+        شغّليها وإنتِ بتقري 💗
+    </div>
+</div>
+
+<script>
+    // عداد تنازلي لعيد الميلاد
+    const targetDate = new Date("2026-02-25T00:00:00").getTime();
+
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.getElementById("countdown").innerHTML =
+                "🎉 اليوم عيد ميلاد أجمل روح 🎉";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("countdown").innerHTML =
+            `باقي ${days} يوم على عيد ميلادك 🎂`;
+    }, 1000);
+
+    // قلوب متحركة
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (16 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 400);
+</script>
+
+</body>
+</html>
